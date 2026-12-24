@@ -1,7 +1,7 @@
 <footer class="rk-footer">
-    <div>&copy; {{ date('Y') }} ReKarya — Universitas YARSI</div>
+    <p>&copy; 2026 ReKarya — Universitas YARSI</p>
     <div class="rk-footer-links">
         <a href="{{ route('home') }}">Beranda</a>
-        <a href="#katalog">Katalog Produk</a>
+        <a href="{{ route('home') }}#katalog">Katalog Produk</a>
     </div>
 </footer>
