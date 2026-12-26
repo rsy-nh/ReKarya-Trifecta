@@ -34,7 +34,7 @@
         <span>Menampilkan {{ $products->count() }} produk tersedia</span>
     </div>
 
-    <!-- Grid Katalog Produk (1 Display Picture, Nama Penjual, Rating, Nama Produk, Harga) -->
+    <!-- Grid Katalog Produk, (1 Display Picture, Nama Penjual, Rating, Nama Produk, Harga) -->
     <section class="product-grid">
         @forelse ($products as $product)
         @php
