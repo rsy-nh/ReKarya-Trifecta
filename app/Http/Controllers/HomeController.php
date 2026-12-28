@@ -27,12 +27,21 @@ class HomeController extends Controller
             ? $request->query('limbah')
             : null;
 
+        $searchQuery = trim((string) $request->query('q', ''));
+
         $products = Product::with(['seller:id,username', 'primaryImage'])
             ->withAvg('reviews', 'rating')
             ->withCount('reviews')
             ->where('status', 'approved')
-            ->when($kategoriAktif, fn($query) => $query->where('category', $kategoriAktif))
-            ->when($limbahAktif, fn($query) => $query->where('waste_type', $limbahAktif))
+            ->when($kategoriAktif, fn ($query) => $query->where('category', $kategoriAktif))
+            ->when($limbahAktif, fn ($query) => $query->where('waste_type', $limbahAktif))
+            ->when($searchQuery !== '', function ($query) use ($searchQuery) {
+                $query->where(function ($sub) use ($searchQuery) {
+                    $sub->where('name', 'like', "%{$searchQuery}%")
+                        ->orWhere('description', 'like', "%{$searchQuery}%")
+                        ->orWhere('waste_type', 'like', "%{$searchQuery}%");
+                });
+            })
             ->latest()
             ->get();
 
@@ -40,7 +49,8 @@ class HomeController extends Controller
             'products',
             'validWasteTypes',
             'kategoriAktif',
-            'limbahAktif'
+            'limbahAktif',
+            'searchQuery'
         ));
     }
 }

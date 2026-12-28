@@ -74,11 +74,11 @@ class AuthController extends Controller
         ]);
 
         User::create([
-            'name' => $validated['name'],
-            'username' => strtolower($validated['username']),
-            'email' => strtolower($validated['email']),
-            'password' => Hash::make($validated['password']),
-        ]);
+    'nama' => $request->name, // sesuaikan dengan nama input form
+    'username' => $request->username,
+    'email' => $request->email,
+    'password' => Hash::make($request->password),
+]);
 
         // Mengarahkan ke halaman Login dengan pesan sukses
         return redirect()
