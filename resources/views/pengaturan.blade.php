@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pengaturan Akun — ReKarya</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --rk-navy: #0B4567;
@@ -427,9 +430,20 @@
             flex-shrink: 0;
         }
 
-        .summary-icon.mint { background: var(--rk-mint-soft); color: var(--rk-teal); }
-        .summary-icon.blue { background: var(--rk-blue-soft); color: var(--rk-navy); }
-        .summary-icon.amber { background: var(--rk-amber-soft); color: var(--rk-amber); }
+        .summary-icon.mint {
+            background: var(--rk-mint-soft);
+            color: var(--rk-teal);
+        }
+
+        .summary-icon.blue {
+            background: var(--rk-blue-soft);
+            color: var(--rk-navy);
+        }
+
+        .summary-icon.amber {
+            background: var(--rk-amber-soft);
+            color: var(--rk-amber);
+        }
 
         .summary-meta small {
             display: block;
@@ -583,11 +597,11 @@
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
         }
 
-        .switch input:checked + .slider {
+        .switch input:checked+.slider {
             background-color: var(--rk-teal);
         }
 
-        .switch input:checked + .slider::before {
+        .switch input:checked+.slider::before {
             transform: translateX(18px);
         }
 
@@ -817,9 +831,11 @@
             .page-wrapper {
                 grid-template-columns: 1fr;
             }
+
             .sidebar {
                 min-height: auto;
             }
+
             .two-col-grid,
             .privacy-grid,
             .device-grid,
@@ -834,20 +850,25 @@
                 height: auto;
                 flex-wrap: wrap;
             }
+
             .search-bar {
                 order: 3;
                 width: 100%;
                 max-width: none;
             }
+
             .page-wrapper {
                 padding: 16px;
             }
+
             .main-card {
                 padding: 18px;
             }
+
             .page-header {
                 flex-direction: column;
             }
+
             .footer {
                 padding: 16px;
                 flex-direction: column;
@@ -857,64 +878,69 @@
         }
     </style>
 </head>
+
 <body>
 
-    <!-- Navbar -->
+      <!-- Navbar -->
     <header class="navbar">
-        <a href="{{ url('/') }}" class="brand">
-            <div class="brand-logo">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                    <path d="M19.5 4.5C12 4.5 5.5 8 4.5 16.5C4.5 17.6 5.4 18.5 6.5 18.5C15 17.5 19.5 11 19.5 4.5Z" fill="#46B183"/>
-                    <path d="M5 19C8.5 15.5 12 12.5 16.5 9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-                </svg>
+        <a href="{{ route('home') }}" class="brand">
+            <div class="brand-logo" style="overflow: hidden;">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo ReKarya"
+                    style="width: 100%; height: 100%; object-fit: contain; transform: scale(1.55); display: block;">
             </div>
             <div class="brand-text">Re<span>Karya</span></div>
         </a>
 
-        <form action="{{ url('/katalog') }}" method="GET" class="search-bar">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6C818D" stroke-width="2" stroke-linecap="round">
-                <circle cx="11" cy="11" r="7"/>
-                <path d="m20 20-3.5-3.5"/>
+        <form action="{{ route('home') }}" method="GET" class="search-bar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6C818D" stroke-width="2"
+                stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
             </svg>
             <input type="text" name="q" placeholder="Cari bahan olahan &amp; kreasi daur ulang...">
             <button type="submit" class="search-btn" aria-label="Cari">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m9 6 6 6-6 6"/>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 6 6 6-6 6" />
                 </svg>
             </button>
         </form>
 
         <div class="nav-actions">
-            <a href="{{ url('/keranjang') }}" class="nav-icon-btn" aria-label="Keranjang">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="9" cy="20" r="1.5"/>
-                    <circle cx="18" cy="20" r="1.5"/>
-                    <path d="M2 3h3l2.5 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 1.9-1.4L22 7H6"/>
+            <a href="{{ route('cart.index') }}" class="nav-icon-btn" aria-label="Keranjang">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="20" r="1.5" />
+                    <circle cx="18" cy="20" r="1.5" />
+                    <path d="M2 3h3l2.5 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 1.9-1.4L22 7H6" />
                 </svg>
                 <span class="nav-badge">2</span>
             </a>
 
-            <a href="{{ url('/notifikasi') }}" class="nav-icon-btn" aria-label="Notifikasi">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            <a href="{{ route('notifications.index') }}" class="nav-icon-btn" aria-label="Notifikasi">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                 </svg>
                 <span class="nav-badge">3</span>
             </a>
 
-            <a href="{{ url('/profil') }}" class="nav-user-pill">
+            <a href="{{ route('account.index') }}" class="nav-user-pill">
                 <span class="nav-user-avatar">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <circle cx="12" cy="8" r="4"/>
-                        <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
                     </svg>
                 </span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m6 9 6 6 6-6"/>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6" />
                 </svg>
             </a>
         </div>
     </header>
+
 
     <!-- Konten Utama -->
     <div class="page-wrapper">
@@ -924,16 +950,17 @@
             <div class="sidebar-profile">
                 <div class="profile-avatar">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                        <circle cx="12" cy="8" r="4"/>
-                        <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
                     </svg>
                 </div>
                 <div class="profile-meta">
                     <strong>{{ $user->name ?? 'ahmad_eco' }}</strong>
                     <a href="{{ url('/profil') }}">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 20h9"/>
-                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
                         </svg>
                         Ubah Profil
                     </a>
@@ -943,8 +970,8 @@
             <nav class="sidebar-menu">
                 <a href="{{ url('/profil') }}" class="menu-group-title">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="8" r="4"/>
-                        <path d="M5 20a7 7 0 0 1 14 0"/>
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M5 20a7 7 0 0 1 14 0" />
                     </svg>
                     Akun Saya
                 </a>
@@ -960,34 +987,34 @@
 
                 <a href="{{ url('/pesanan') }}" class="menu-group-title">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
-                        <path d="M14 2v6h6"/>
-                        <path d="M8 13h8M8 17h5"/>
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                        <path d="M14 2v6h6" />
+                        <path d="M8 13h8M8 17h5" />
                     </svg>
                     Pesanan Saya
                 </a>
 
                 <a href="{{ url('/notifikasi') }}" class="menu-group-title">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                     </svg>
                     Notifikasi
                 </a>
 
                 <a href="{{ url('/toko') }}" class="menu-group-title">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 9l2-5h14l2 5"/>
-                        <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/>
-                        <path d="M9 20v-6h6v6"/>
+                        <path d="M3 9l2-5h14l2 5" />
+                        <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9" />
+                        <path d="M9 20v-6h6v6" />
                     </svg>
                     Toko Saya (Jual)
                 </a>
 
                 <a href="{{ url('/poin-eco') }}" class="menu-group-title">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="M12 7v10M8.5 11.5c1.5-2 5.5-2 7 0"/>
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v10M8.5 11.5c1.5-2 5.5-2 7 0" />
                     </svg>
                     Poin Eco Saya
                 </a>
@@ -997,10 +1024,11 @@
                 <form action="{{ url('/logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="btn-sidebar-logout">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                            <path d="m16 17 5-5-5-5"/>
-                            <path d="M21 12H9"/>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <path d="m16 17 5-5-5-5" />
+                            <path d="M21 12H9" />
                         </svg>
                         Keluar
                     </button>
@@ -1034,8 +1062,9 @@
             <div class="summary-grid">
                 <div class="summary-card">
                     <div class="summary-icon mint">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m5 12 5 5L20 7"/>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m5 12 5 5L20 7" />
                         </svg>
                     </div>
                     <div class="summary-meta">
@@ -1046,9 +1075,10 @@
 
                 <div class="summary-card">
                     <div class="summary-icon blue">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="5" width="18" height="14" rx="2"/>
-                            <path d="m3 7 9 6 9-6"/>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="m3 7 9 6 9-6" />
                         </svg>
                     </div>
                     <div class="summary-meta">
@@ -1059,13 +1089,15 @@
 
                 <div class="summary-card">
                     <div class="summary-icon amber">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z" />
                         </svg>
                     </div>
                     <div class="summary-meta">
                         <small>Keamanan 2FA</small>
-                        <strong id="twoFaStatusLabel">{{ $setting->two_factor_enabled ? 'Aktif' : 'Belum Aktif' }}</strong>
+                        <strong
+                            id="twoFaStatusLabel">{{ $setting->two_factor_enabled ? 'Aktif' : 'Belum Aktif' }}</strong>
                     </div>
                 </div>
             </div>
@@ -1083,8 +1115,10 @@
                         <div class="form-group">
                             <label for="bahasa">Bahasa Aplikasi</label>
                             <select id="bahasa" name="bahasa" class="form-select">
-                                <option value="id" {{ old('bahasa', $setting->bahasa) === 'id' ? 'selected' : '' }}>Bahasa Indonesia</option>
-                                <option value="en" {{ old('bahasa', $setting->bahasa) === 'en' ? 'selected' : '' }}>English</option>
+                                <option value="id" {{ old('bahasa', $setting->bahasa) === 'id' ? 'selected' : '' }}>Bahasa
+                                    Indonesia</option>
+                                <option value="en" {{ old('bahasa', $setting->bahasa) === 'en' ? 'selected' : '' }}>
+                                    English</option>
                             </select>
                         </div>
 
@@ -1092,8 +1126,10 @@
                             <label for="zona_waktu">Zona Waktu</label>
                             <select id="zona_waktu" name="zona_waktu" class="form-select">
                                 <option value="Asia/Jakarta" {{ old('zona_waktu', $setting->zona_waktu) === 'Asia/Jakarta' ? 'selected' : '' }}>WIB (UTC+7) — Jakarta</option>
-                                <option value="Asia/Makassar" {{ old('zona_waktu', $setting->zona_waktu) === 'Asia/Makassar' ? 'selected' : '' }}>WITA (UTC+8) — Makassar</option>
-                                <option value="Asia/Jayapura" {{ old('zona_waktu', $setting->zona_waktu) === 'Asia/Jayapura' ? 'selected' : '' }}>WIT (UTC+9) — Jayapura</option>
+                                <option value="Asia/Makassar" {{ old('zona_waktu', $setting->zona_waktu) === 'Asia/Makassar' ? 'selected' : '' }}>WITA (UTC+8) — Makassar
+                                </option>
+                                <option value="Asia/Jayapura" {{ old('zona_waktu', $setting->zona_waktu) === 'Asia/Jayapura' ? 'selected' : '' }}>WIT (UTC+9) — Jayapura
+                                </option>
                             </select>
                         </div>
 
@@ -1108,9 +1144,12 @@
                         <div class="form-group">
                             <label for="opsi_kemasan">Opsi Kemasan Default</label>
                             <select id="opsi_kemasan" name="opsi_kemasan" class="form-select">
-                                <option value="wadah_sendiri" {{ old('opsi_kemasan', $setting->opsi_kemasan) === 'wadah_sendiri' ? 'selected' : '' }}>Ambil / Wadah Sendiri (Rp 0)</option>
-                                <option value="kardus_daur_ulang" {{ old('opsi_kemasan', $setting->opsi_kemasan) === 'kardus_daur_ulang' ? 'selected' : '' }}>Kardus Daur Ulang (Rp 2.000)</option>
-                                <option value="kertas_kraft" {{ old('opsi_kemasan', $setting->opsi_kemasan) === 'kertas_kraft' ? 'selected' : '' }}>Kertas Kraft Ramah Lingkungan (Rp 1.500)</option>
+                                <option value="wadah_sendiri" {{ old('opsi_kemasan', $setting->opsi_kemasan) === 'wadah_sendiri' ? 'selected' : '' }}>Ambil / Wadah Sendiri
+                                    (Rp 0)</option>
+                                <option value="kardus_daur_ulang" {{ old('opsi_kemasan', $setting->opsi_kemasan) === 'kardus_daur_ulang' ? 'selected' : '' }}>Kardus Daur Ulang
+                                    (Rp 2.000)</option>
+                                <option value="kertas_kraft" {{ old('opsi_kemasan', $setting->opsi_kemasan) === 'kertas_kraft' ? 'selected' : '' }}>Kertas Kraft Ramah
+                                    Lingkungan (Rp 1.500)</option>
                             </select>
                         </div>
                     </section>
@@ -1174,7 +1213,9 @@
                         <div class="toggle-item">
                             <div class="toggle-info">
                                 <strong>Tampilkan Toko di Pencarian</strong>
-                                <span>Izinkan pembeli menemukan Toko_{{ str_replace(' ', '', ucwords($user->name ?? 'AhmadEco')) }} di katalog.</span>
+                                <span>Izinkan pembeli menemukan
+                                    Toko_{{ str_replace(' ', '', ucwords($user->name ?? 'AhmadEco')) }} di
+                                    katalog.</span>
                             </div>
                             <label class="switch">
                                 <input type="checkbox" name="tampilkan_toko" value="1" {{ old('tampilkan_toko', $setting->tampilkan_toko) ? 'checked' : '' }}>
@@ -1205,14 +1246,16 @@
                             <div class="device-left">
                                 <div class="device-icon">
                                     @if ($device['type'] === 'mobile')
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <rect x="7" y="2" width="10" height="20" rx="2"/>
-                                            <circle cx="12" cy="18" r="0.8" fill="currentColor"/>
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2">
+                                            <rect x="7" y="2" width="10" height="20" rx="2" />
+                                            <circle cx="12" cy="18" r="0.8" fill="currentColor" />
                                         </svg>
                                     @else
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <rect x="2" y="4" width="20" height="13" rx="2"/>
-                                            <path d="M8 21h8M12 17v4"/>
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2">
+                                            <rect x="2" y="4" width="20" height="13" rx="2" />
+                                            <path d="M8 21h8M12 17v4" />
                                         </svg>
                                     @endif
                                 </div>
@@ -1261,10 +1304,12 @@
     </footer>
 
     <!-- Modal Konfirmasi Hapus Akun -->
-    <div class="modal-backdrop" id="deleteAccountModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-backdrop" id="deleteAccountModal" role="dialog" aria-modal="true"
+        aria-labelledby="deleteModalTitle">
         <div class="modal-card">
             <h3 id="deleteModalTitle">Hapus Akun Permanen?</h3>
-            <p>Tindakan ini akan menghapus akun ReKarya Anda beserta seluruh preferensi dan riwayat terkait secara permanen. Tindakan ini tidak dapat dibatalkan.</p>
+            <p>Tindakan ini akan menghapus akun ReKarya Anda beserta seluruh preferensi dan riwayat terkait secara
+                permanen. Tindakan ini tidak dapat dibatalkan.</p>
             <div class="modal-actions">
                 <button type="button" class="btn btn-outline" id="closeDeleteModal">Batal</button>
                 <form action="{{ route('pengaturan.account.destroy') }}" method="POST">
@@ -1308,4 +1353,5 @@
         });
     </script>
 </body>
+
 </html>

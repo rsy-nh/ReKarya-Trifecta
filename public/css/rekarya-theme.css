@@ -18,8 +18,8 @@
     padding: 0;
 }
 
-html,
-body {
+
+html {
     height: 100%;
 }
 
@@ -46,35 +46,38 @@ body {
     position: sticky;
     top: 0;
     z-index: 50;
-    height: 100px;
+    height: 70px;
+    flex-shrink: 0;
     background-color: var(--rk-navy);
-    padding: 0 56px;
+    padding: 0 36px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 28px;
+    gap: 24px;
     box-shadow: 0 4px 16px rgba(13, 66, 113, 0.14);
 }
 
 .rk-brand {
     display: inline-flex;
     align-items: center;
+    gap: 10px;
     text-decoration: none;
     color: var(--rk-white);
     flex-shrink: 0;
 }
 
 .rk-logo-tile {
-    width: auto;
-    height: 48px;
-    background-color: transparent;
+    width: 38px;
+    height: 38px;
+    background-color: #FFFFFF;
     border: none;
-    border-radius: 0;
+    border-radius: 10px;
     padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    overflow: hidden;
 }
 
 .rk-logo-img {
@@ -82,19 +85,21 @@ body {
     height: 100%;
     object-fit: contain;
     display: block;
-    transform: scale(1.6);
+    transform: none;
 }
 
 .rk-brand-name {
-    font-size: 36px;
+    font-family: "Alegreya Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 21px;
     font-weight: 800;
-    letter-spacing: 0.3px;
+    letter-spacing: -0.3px;
+    color: #FFFFFF;
 }
+
 
 .rk-brand-name span {
-    color: var(--rk-green);
+    color: #54C495;
 }
-
 .btn-login-nav {
     display: inline-flex;
     align-items: center;
@@ -389,6 +394,7 @@ body {
    ========================================= */
 .rk-footer {
     margin-top: auto;
+    flex-shrink: 0;
     background-color: var(--rk-navy);
     color: rgba(255, 255, 255, 0.88);
     padding: 18px 56px;
@@ -399,6 +405,7 @@ body {
     flex-wrap: wrap;
     font-size: 13px;
 }
+
 
 .rk-footer-links {
     display: flex;
@@ -873,17 +880,18 @@ body {
 
 @media (max-width: 640px) {
     .rk-navbar {
-        height: 82px;
+        height: 64px;
         padding: 0 20px;
     }
 
     .rk-logo-tile {
-        width: auto;
-        height: 40px;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
     }
 
     .rk-brand-name {
-        font-size: 28px;
+        font-size: 20px;
     }
 
     .btn-login-nav {

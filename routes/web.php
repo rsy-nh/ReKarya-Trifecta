@@ -2,12 +2,13 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SettingController;
 use Illuminate\Support\Facades\Route;
 
 // Home & Katalog
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/barang/{id}', fn ($id) => "Halaman Detail Barang ID: {$id} (tahap berikutnya)")->name('products.show');
+Route::get('/barang/{id}', [ProductController::class, 'show'])->name('products.show');
 
 // Autentikasi
 Route::middleware('guest')->group(function () {
