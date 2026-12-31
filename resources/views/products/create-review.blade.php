@@ -922,15 +922,7 @@
                     <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
                 </svg>
             </a>
-            <a href="{{ route('account.index') }}" class="nav-user-pill">
-                <span class="nav-user-avatar">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                        <circle cx="12" cy="8" r="4"/>
-                        <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
-                    </svg>
-                </span>
-                <span>Akun</span>
-            </a>
+          <x-profile-dropdown />
         </div>
     </header>
 

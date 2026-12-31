@@ -75,88 +75,8 @@
                 @endif
             </a>
 
-            <!-- Dropdown Profil -->
-            <div class="rk-profile-wrap">
-                <button type="button" class="rk-profile-trigger" id="profileDropdownBtn" aria-expanded="false" aria-haspopup="true">
-                    <span class="rk-avatar">
-                        @if (!empty($user->profile_picture) && file_exists(public_path($user->profile_picture)))
-                            <img src="{{ asset($user->profile_picture) }}" alt="{{ $user->username }}">
-                        @else
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-5 0-9 2.5-9 5.5V21h18v-1.5C21 16.5 17 14 12 14Z" />
-                            </svg>
-                        @endif
-                    </span>
-                    <svg class="rk-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-
-                <div class="rk-dropdown-menu" id="profileDropdownMenu" role="menu">
-                    <div class="rk-dropdown-header">
-                        <strong>{{ $user->username }}</strong>
-                        <span>{{ '@' . $user->username }} &middot; {{ $user->email }}</span>
-                    </div>
-
-                    <a href="{{ route('account.index') }}" class="rk-dropdown-item is-highlight" role="menuitem">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                            <circle cx="12" cy="7" r="4" />
-                        </svg>
-                        Akun Saya
-                    </a>
-
-                    <a href="{{ route('settings.index') }}" class="rk-dropdown-item" role="menuitem">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="3" />
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                        </svg>
-                        Pengaturan
-                    </a>
-
-                    <a href="{{ route('seller.products') }}" class="rk-dropdown-item" role="menuitem">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                            <polyline points="9 22 9 12 15 12 15 22" />
-                        </svg>
-                        Toko Saya (Jual)
-                    </a>
-
-                    <a href="{{ route('orders.index') }}" class="rk-dropdown-item" role="menuitem">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                            <polyline points="14 2 14 8 20 8" />
-                            <line x1="16" y1="13" x2="8" y2="13" />
-                            <line x1="16" y1="17" x2="8" y2="17" />
-                        </svg>
-                        Pesanan Saya
-                    </a>
-
-                    @if ($user->role === 'admin')
-                        <a href="{{ route('admin.dashboard') }}" class="rk-dropdown-item" role="menuitem">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                            </svg>
-                            <span>Panel Admin</span>
-                            <span class="rk-admin-pill">Admin</span>
-                        </a>
-                    @endif
-
-                    <div class="rk-dropdown-divider"></div>
-
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="rk-dropdown-item rk-logout-btn" role="menuitem">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                                <polyline points="16 17 21 12 16 7" />
-                                <line x1="21" y1="12" x2="9" y2="12" />
-                            </svg>
-                            Keluar
-                        </button>
-                    </form>
-                </div>
-            </div>
+            <!-- Dropdown Profil Baru (Reusable Component) -->
+            <x-profile-dropdown />
         </div>
     @else
         @if (request()->routeIs('login', 'register', 'password.*'))
@@ -179,34 +99,3 @@
         @endif
     @endauth
 </header>
-
-@auth
-<script>
-    (function () {
-        const trigger = document.getElementById('profileDropdownBtn');
-        const menu = document.getElementById('profileDropdownMenu');
-
-        if (!trigger || !menu) return;
-
-        trigger.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const isOpen = menu.classList.toggle('is-open');
-            trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-
-        document.addEventListener('click', function (e) {
-            if (!menu.contains(e.target) && !trigger.contains(e.target)) {
-                menu.classList.remove('is-open');
-                trigger.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                menu.classList.remove('is-open');
-                trigger.setAttribute('aria-expanded', 'false');
-            }
-        });
-    })();
-</script>
-@endauth
