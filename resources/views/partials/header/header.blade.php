@@ -1,101 +1,67 @@
-<header class="rk-navbar">
-    <a href="{{ route('home') }}" class="rk-brand">
-        <div class="rk-logo-tile">
-            @php
-                $logoFile = 'images/logo-rekarya.png';
-            @endphp
+<header class="rk-header">
+    <div class="rk-container rk-nav">
+        <a href="{{ route('home') }}" class="rk-brand">
+            <img src="{{ asset('images/logo.png') }}" alt="ReKarya" class="rk-logo">
+            <span>ReKarya</span>
+        </a>
 
-            @if (file_exists(public_path($logoFile)))
-                <img src="{{ asset($logoFile) }}" alt="Logo ReKarya" class="rk-logo-img">
-            @else
-                <svg class="rk-logo-img" viewBox="15 9 35 47" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M19.2 39.0 C14.0 29.0 20.5 20.5 32.2 18.0 C38.5 16.6 43.0 14.0 46.5 10.2 C42.5 15.0 36.5 19.2 29.8 24.5 C24.5 28.8 21.0 33.8 19.2 39.0 Z" fill="#67BC8C" />
-                    <path d="M46.5 10.2 C51.0 22.0 47.0 36.5 36.5 41.8 C31.2 44.5 25.5 44.0 22.2 44.0 C21.2 47.2 21.2 50.8 21.2 53.6 C19.6 54.6 18.2 54.6 18.2 53.6 C18.2 49.0 19.2 43.8 22.2 38.8 C26.8 31.2 33.8 24.2 40.8 19.2 C42.8 17.6 44.8 15.0 46.5 10.2 Z" fill="#226D7F" />
-                    <path d="M25.2 37.5 C30.2 31.0 36.8 24.5 43.2 18.8 C44.0 27.5 39.2 35.8 32.5 38.6 C29.2 39.8 26.8 39.0 25.2 37.5 Z" fill="#67BC8C" />
-                </svg>
-            @endif
-        </div>
-        <span class="rk-brand-name">Re<span>Karya</span></span>
-    </a>
-
-    @auth
+        @auth
         @php
-            $user = auth()->user();
-            $cartCount = \Illuminate\Support\Facades\Schema::hasTable('carts')
-                ? \Illuminate\Support\Facades\DB::table('carts')->where('user_id', $user->id)->sum('quantity')
-                : 0;
-            $notifCount = \Illuminate\Support\Facades\Schema::hasTable('notifications')
-                ? \Illuminate\Support\Facades\DB::table('notifications')->where('user_id', $user->id)->where('is_read', false)->count()
-                : 0;
+        $cartCount = \Illuminate\Support\Facades\DB::table('carts')->where('user_id', auth()->id())->sum('quantity');
+        $notifCount = \Illuminate\Support\Facades\DB::table('notifications')->where('user_id', auth()->id())->where('is_read', false)->count();
         @endphp
 
-        <!-- Search Bar di Tengah -->
-        <form action="{{ route('home') }}" method="GET" class="rk-search-form" role="search">
-            <span class="rk-search-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-            </span>
-            <input
-                type="text"
-                name="q"
-                value="{{ request('q') }}"
-                placeholder="Cari bahan olahan & kreasi daur ulang..."
-                class="rk-search-input"
-                aria-label="Cari produk"
-            >
-            <button type="submit" class="rk-search-btn" aria-label="Cari">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="9 18 15 12 9 6" />
-                </svg>
-            </button>
+        <form action="{{ route('home') }}" method="GET" class="rk-search">
+            <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari kreasi daur ulang atau bahan olahan...">
+            <button type="submit" class="rk-btn rk-btn-sm">Cari</button>
         </form>
 
-        <!-- Aksi Kanan: Keranjang, Notifikasi, & Dropdown Profil -->
         <div class="rk-nav-actions">
-            <a href="{{ route('cart.index') }}" class="rk-icon-btn" aria-label="Keranjang Belanja" title="Keranjang Belanja">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="9" cy="21" r="1" />
-                    <circle cx="20" cy="21" r="1" />
-                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-                </svg>
-                @if ($cartCount > 0)
-                    <span class="rk-badge">{{ $cartCount > 99 ? '99+' : $cartCount }}</span>
-                @endif
+            <a href="{{ route('cart.index') }}" class="rk-icon-btn" title="Keranjang">
+                🛒@if ($cartCount > 0)<span class="rk-badge">{{ $cartCount }}</span>@endif
+            </a>
+            <a href="{{ route('notifications.index') }}" class="rk-icon-btn" title="Notifikasi">
+                🔔@if ($notifCount > 0)<span class="rk-badge">{{ $notifCount }}</span>@endif
             </a>
 
-            <a href="{{ route('notifications.index') }}" class="rk-icon-btn" aria-label="Notifikasi" title="Notifikasi">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                </svg>
-                @if ($notifCount > 0)
-                    <span class="rk-badge rk-badge-green">{{ $notifCount > 99 ? '99+' : $notifCount }}</span>
-                @endif
-            </a>
-
-            <!-- Dropdown Profil Baru (Reusable Component) -->
-            <x-profile-dropdown />
+            <div class="rk-dd" id="profileDd">
+                <button type="button" class="rk-dd-btn" onclick="document.getElementById('profileDd').classList.toggle('open')">
+                    @if (auth()->user()->avatar_url)
+                    <img src="{{ auth()->user()->avatar_url }}" alt="Avatar" class="rk-avatar">
+                    @else
+                    <span class="rk-avatar">{{ strtoupper(substr(auth()->user()->display_name, 0, 1)) }}</span>
+                    @endif
+                    <span>{{ auth()->user()->display_name }}</span>
+                </button>
+                <div class="rk-dd-menu">
+                    <div class="rk-dd-head">
+                        <strong>{{ auth()->user()->display_name }}</strong><br>
+                        🌱 {{ number_format(auth()->user()->eco_points) }} Poin Eco
+                    </div>
+                    <a href="{{ route('account.index') }}" class="rk-dd-item">Akun & Pengaturan</a>
+                    <a href="{{ route('store.index') }}" class="rk-dd-item">Toko Saya</a>
+                    <a href="{{ route('orders.index') }}" class="rk-dd-item">Pesanan Saya</a>
+                    <a href="{{ route('language.index') }}" class="rk-dd-item">
+                        <span>Bahasa</span>
+                        <span class="rk-pill">{{ strtoupper(app()->getLocale()) }}</span>
+                    </a>
+                    @if (auth()->user()->isAdmin())
+                    <a href="{{ route('admin.dashboard') }}" class="rk-dd-item">
+                        <span>Panel Admin</span>
+                        <span class="rk-pill admin">ADMIN</span>
+                    </a>
+                    @endif
+                    <form action="{{ route('logout') }}" method="POST" style="margin-top:4px;border-top:1px solid var(--rk-border);padding-top:4px;">
+                        @csrf
+                        <button type="submit" class="rk-dd-item" style="color:var(--rk-danger);font-weight:700;">Keluar</button>
+                    </form>
+                </div>
+            </div>
         </div>
-    @else
-        @if (request()->routeIs('login', 'register', 'password.*'))
-            <a href="{{ route('home') }}" class="btn-back-nav">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="19" y1="12" x2="5" y2="12" />
-                    <polyline points="12 19 5 12 12 5" />
-                </svg>
-                Kembali ke Beranda
-            </a>
         @else
-            <a href="{{ route('login') }}" class="btn-login-nav">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D4271" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                    <polyline points="10 17 15 12 10 7" />
-                    <line x1="15" y1="12" x2="3" y2="12" />
-                </svg>
-                Login
-            </a>
-        @endif
-    @endauth
+        <div class="rk-nav-actions">
+            <a href="{{ route('login') }}" class="rk-btn">Login</a>
+        </div>
+        @endauth
+    </div>
 </header>

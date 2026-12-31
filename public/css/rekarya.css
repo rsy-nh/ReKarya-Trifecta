@@ -1,0 +1,562 @@
+:root {
+    --rk-bg: #E0F3E9;
+    /* Mint Pale - latar belakang */
+    --rk-accent: #67BC8C;
+    /* Eco Green - aksen */
+    --rk-primary: #226D7F;
+    /* Deep Teal - tombol & aksi utama */
+    --rk-navy: #0D4271;
+    /* Deep Navy - teks, heading & navigasi */
+    --rk-card: #FFFFFF;
+    /* White - permukaan kartu */
+    --rk-muted: #355C70;
+    --rk-border: #C4DFD1;
+    --rk-danger: #B42318;
+    --rk-radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Alegreya Sans', system-ui, sans-serif;
+    background: var(--rk-bg);
+    color: var(--rk-navy);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: var(--rk-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.rk-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main {
+    flex: 1;
+    padding: 24px 0 48px;
+}
+
+/* Header & Navbar */
+.rk-header {
+    background: var(--rk-card);
+    border-bottom: 2px solid var(--rk-accent);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.rk-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 68px;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.rk-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--rk-navy);
+}
+
+.rk-brand:hover {
+    text-decoration: none;
+}
+
+.rk-logo {
+    height: 35px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.rk-search {
+    flex: 1;
+    max-width: 460px;
+    display: flex;
+    gap: 6px;
+}
+
+.rk-search input {
+    flex: 1;
+    padding: 9px 14px;
+    border: 1px solid var(--rk-border);
+    border-radius: 999px;
+    font: inherit;
+    color: var(--rk-navy);
+    outline: none;
+}
+
+.rk-search input:focus {
+    border-color: var(--rk-primary);
+}
+
+.rk-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rk-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: var(--rk-bg);
+    color: var(--rk-navy);
+    font-size: 17px;
+    border: 1px solid var(--rk-accent);
+}
+
+.rk-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--rk-danger);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+}
+
+/* Dropdown Profil */
+.rk-dd {
+    position: relative;
+}
+
+.rk-dd-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--rk-border);
+    background: var(--rk-card);
+    padding: 4px 12px 4px 4px;
+    border-radius: 999px;
+    cursor: pointer;
+    font: 700 14px 'Alegreya Sans', sans-serif;
+    color: var(--rk-navy);
+}
+
+.rk-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--rk-accent);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.rk-avatar-sm {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+}
+
+.rk-dd-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 46px;
+    width: 230px;
+    background: var(--rk-card);
+    border: 1px solid var(--rk-border);
+    border-radius: var(--rk-radius);
+    box-shadow: 0 10px 28px rgba(13, 66, 113, .14);
+    padding: 8px;
+    z-index: 60;
+}
+
+.rk-dd.open .rk-dd-menu {
+    display: block;
+}
+
+.rk-dd-head {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--rk-border);
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: var(--rk-muted);
+}
+
+.rk-dd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    background: none;
+    text-align: left;
+    border-radius: 8px;
+    font: 500 15px 'Alegreya Sans', sans-serif;
+    color: var(--rk-navy);
+    cursor: pointer;
+}
+
+.rk-dd-item:hover {
+    background: var(--rk-bg);
+    text-decoration: none;
+}
+
+.rk-pill {
+    background: var(--rk-bg);
+    color: var(--rk-navy);
+    border: 1px solid var(--rk-accent);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.rk-pill.admin {
+    background: var(--rk-navy);
+    color: #fff;
+    border-color: var(--rk-navy);
+}
+
+/* Tombol & Alert */
+.rk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--rk-primary);
+    color: #fff;
+    border: 1px solid var(--rk-primary);
+    border-radius: 8px;
+    padding: 9px 16px;
+    font: 700 15px 'Alegreya Sans', sans-serif;
+    cursor: pointer;
+}
+
+.rk-btn:hover {
+    background: var(--rk-navy);
+    border-color: var(--rk-navy);
+    text-decoration: none;
+    color: #fff;
+}
+
+.rk-btn-outline {
+    background: var(--rk-card);
+    color: var(--rk-primary);
+    border: 1px solid var(--rk-primary);
+}
+
+.rk-btn-outline:hover {
+    background: var(--rk-bg);
+    color: var(--rk-navy);
+}
+
+.rk-btn-danger {
+    background: var(--rk-danger);
+    border-color: var(--rk-danger);
+    color: #fff;
+}
+
+.rk-btn-sm {
+    padding: 6px 11px;
+    font-size: 13px;
+}
+
+.rk-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    background: var(--rk-card);
+}
+
+.rk-alert.success {
+    border-left: 4px solid var(--rk-accent);
+    color: var(--rk-navy);
+}
+
+.rk-alert.error {
+    background: #FDECEC;
+    border-left: 4px solid var(--rk-danger);
+    color: var(--rk-danger);
+}
+
+/* Hero, Kartu & Produk */
+.rk-hero {
+    background: linear-gradient(135deg, var(--rk-navy), var(--rk-primary) 60%, var(--rk-accent));
+    color: #fff;
+    padding: 48px 32px;
+    border-radius: 18px;
+    margin-bottom: 24px;
+}
+
+.rk-hero h1 {
+    margin: 0 0 10px;
+    font-size: 38px;
+    line-height: 1.15;
+}
+
+.rk-hero p {
+    margin: 0;
+    max-width: 580px;
+    font-size: 18px;
+    opacity: .95;
+}
+
+.rk-card {
+    background: var(--rk-card);
+    border: 1px solid var(--rk-border);
+    border-radius: var(--rk-radius);
+    padding: 20px;
+}
+
+.rk-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 20px;
+}
+
+.rk-chip {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--rk-border);
+    background: var(--rk-card);
+    color: var(--rk-navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.rk-chip.active {
+    background: var(--rk-primary);
+    color: #fff;
+    border-color: var(--rk-primary);
+}
+
+.rk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 18px;
+}
+
+.rk-prod-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+    transition: transform .15s;
+}
+
+.rk-prod-card:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+    border-color: var(--rk-accent);
+}
+
+.rk-prod-img {
+    height: 180px;
+    background: #EDF8F2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--rk-primary);
+    font-weight: 700;
+}
+
+.rk-prod-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rk-prod-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--rk-navy);
+}
+
+.rk-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--rk-primary);
+}
+
+.rk-muted {
+    color: var(--rk-muted);
+    font-size: 14px;
+}
+
+.rk-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.rk-col {
+    flex: 1;
+    min-width: 280px;
+}
+
+/* Form & Tabel */
+.rk-field {
+    margin-bottom: 14px;
+}
+
+.rk-field label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 5px;
+    font-size: 15px;
+}
+
+.rk-input,
+select.rk-input,
+textarea.rk-input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--rk-border);
+    border-radius: 8px;
+    font: 500 15px 'Alegreya Sans', sans-serif;
+    color: var(--rk-navy);
+    background: var(--rk-card);
+}
+
+.rk-pw-wrap {
+    position: relative;
+}
+
+.rk-pw-wrap .rk-input {
+    padding-right: 42px;
+}
+
+.rk-eye {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--rk-muted);
+}
+
+.rk-table-wrap {
+    overflow-x: auto;
+}
+
+table.rk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.rk-table th,
+.rk-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--rk-border);
+    text-align: left;
+}
+
+.rk-table th {
+    background: var(--rk-bg);
+    color: var(--rk-navy);
+}
+
+.rk-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.rk-status {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--rk-bg);
+    color: var(--rk-navy);
+    border: 1px solid var(--rk-accent);
+}
+
+.rk-status.pending {
+    background: #FEF3C7;
+    color: #92400E;
+    border-color: #FCD34D;
+}
+
+.rk-status.rejected,
+.rk-status.deleted,
+.rk-status.dibatalkan {
+    background: #FEE2E2;
+    color: #991B1B;
+    border-color: #FCA5A5;
+}
+
+.rk-status.approved,
+.rk-status.selesai {
+    background: var(--rk-accent);
+    color: #fff;
+    border-color: var(--rk-accent);
+}
+
+.rk-auth-box {
+    max-width: 440px;
+    margin: 24px auto;
+}
+
+/* Footer */
+.rk-footer {
+    background: var(--rk-navy);
+    color: var(--rk-bg);
+    padding: 20px 0;
+    text-align: center;
+    font-size: 14px;
+    border-top: 3px solid var(--rk-accent);
+}
+
+@media (max-width: 860px) {
+    .rk-nav {
+        flex-wrap: wrap;
+    }
+
+    .rk-search {
+        order: 3;
+        flex: 1 0 100%;
+        max-width: 100%;
+    }
+
+    .rk-hero h1 {
+        font-size: 28px;
+    }
+}
