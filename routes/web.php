@@ -3,12 +3,14 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductReviewController;
 use App\Http\Controllers\SettingController;
 use Illuminate\Support\Facades\Route;
 
 // Home & Katalog
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/barang/{id}', [ProductController::class, 'show'])->name('products.show');
+Route::get('/barang/{id}/ulasan', [ProductReviewController::class, 'index'])->name('products.reviews');
 
 // Autentikasi
 Route::middleware('guest')->group(function () {
@@ -21,6 +23,10 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Tulis & Kirim Ulasan Produk
+    Route::get('/barang/{id}/ulasan/tulis', [ProductReviewController::class, 'create'])->name('products.reviews.create');
+    Route::post('/barang/{id}/ulasan', [ProductReviewController::class, 'store'])->name('products.reviews.store');
 
     // Pengaturan Akun
     Route::prefix('pengaturan')->name('pengaturan.')->group(function () {

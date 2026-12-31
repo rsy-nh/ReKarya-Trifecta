@@ -48,7 +48,7 @@
             text-decoration: none;
         }
 
-       .navbar {
+        .navbar {
             background-color: #0D4271;
             height: 70px;
             flex-shrink: 0;
@@ -102,6 +102,7 @@
         .brand-text span {
             color: #54C495;
         }
+
         .search-bar {
             flex: 1;
             max-width: 480px;
@@ -337,6 +338,10 @@
             font-size: 12.5px;
             color: var(--rk-muted);
             margin-bottom: 16px;
+        }
+
+        .stats-row a:hover {
+            color: var(--rk-teal);
         }
 
         .rating-group {
@@ -667,6 +672,21 @@
             border-bottom: 1px solid var(--rk-border-soft);
         }
 
+        .card-heading-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .card-heading-row h2 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--rk-text-title);
+            margin: 0;
+        }
+
         /* Grid Spesifikasi */
         .spec-grid {
             display: grid;
@@ -970,7 +990,7 @@
     <!-- Navbar -->
     <header class="navbar">
         <a href="{{ route('home') }}" class="brand">
-            <            <div class="brand-logo">
+            <div class="brand-logo">
                 @if (file_exists(public_path('images/logo-rekarya.png')))
                     <img src="{{ asset('images/logo-rekarya.png') }}" alt="Logo ReKarya" class="brand-logo-img">
                 @else
@@ -981,7 +1001,6 @@
                     </svg>
                 @endif
             </div>
-
             <div class="brand-text">Re<span>Karya</span></div>
         </a>
 
@@ -1035,7 +1054,7 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="{{ route('home') }}">Beranda</a>
             <span class="sep">&rsaquo;</span>
-            <a href="{{ route('home', ['kategori' => $product['category']]) }}">{{ $product['category'] }}</a>
+            <a href="{{ route('home', ['kategori' => $product['category']]) }}">{{ \Illuminate\Support\Str::headline($product['category']) }}</a>
             <span class="sep">&rsaquo;</span>
             <span class="current">{{ $product['name'] }}</span>
         </nav>
@@ -1123,17 +1142,17 @@
                 <!-- Informasi & Form Pembelian Kanan -->
                 <div>
                     <div class="product-title-row">
-                        <span class="cat-pill {{ $product['category'] === 'Kreasi Jadi' ? 'blue' : '' }}">{{ $product['category'] }}</span>
+                        <span class="cat-pill {{ in_array($product['category'], ['Kreasi Jadi', 'kreasi_jadi'], true) ? 'blue' : '' }}">{{ \Illuminate\Support\Str::headline($product['category']) }}</span>
                         <h1 class="product-title">{{ $product['name'] }}</h1>
                     </div>
 
                     <div class="stats-row">
-                        <span class="rating-group">
+                        <a href="{{ route('products.reviews', $product['id']) }}" class="rating-group">
                             <span class="rating-score">{{ number_format($product['rating'], 1) }}</span>
                             <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                        </span>
+                        </a>
                         <span class="stat-divider"></span>
-                        <span><strong>{{ $product['review_count'] }}</strong> Penilaian</span>
+                        <a href="{{ route('products.reviews', $product['id']) }}"><strong>{{ $product['review_count'] }}</strong> Penilaian</a>
                         <span class="stat-divider"></span>
                         <span><strong>{{ $product['sold'] }}</strong> Terjual</span>
                     </div>
@@ -1255,7 +1274,7 @@
             <div class="spec-grid">
                 <div class="spec-item">
                     <span>Kategori</span>
-                    <strong>{{ $product['category'] }}</strong>
+                    <strong>{{ \Illuminate\Support\Str::headline($product['category']) }}</strong>
                 </div>
                 <div class="spec-item">
                     <span>Jenis Limbah</span>
@@ -1276,8 +1295,13 @@
         </section>
 
         <!-- Penilaian Produk -->
-        <section class="card">
-            <h2 class="card-heading">Penilaian Produk ({{ count($product['reviews']) }})</h2>
+        <section class="card" id="penilaian-produk">
+            <div class="card-heading card-heading-row">
+                <h2>Penilaian Produk ({{ count($product['reviews']) }})</h2>
+                <a href="{{ route('products.reviews', $product['id']) }}" class="see-all-link">
+                    Lihat Semua &amp; Tulis Ulasan &rsaquo;
+                </a>
+            </div>
 
             <div class="review-summary">
                 <span class="review-score-big"><strong>{{ number_format($product['rating'], 1) }}</strong> dari 5</span>
@@ -1362,7 +1386,7 @@
                         <div class="pc-title">{{ $item['name'] }}</div>
                         <div class="pc-footer">
                             <span class="pc-price">Rp {{ number_format($item['price'], 0, ',', '.') }}</span>
-                            <span class="cat-pill {{ $item['category'] === 'Kreasi Jadi' ? 'blue' : '' }}">{{ $item['category'] }}</span>
+                            <span class="cat-pill {{ in_array($item['category'], ['Kreasi Jadi', 'kreasi_jadi'], true) ? 'blue' : '' }}">{{ \Illuminate\Support\Str::headline($item['category']) }}</span>
                         </div>
                     </div>
                 </a>
